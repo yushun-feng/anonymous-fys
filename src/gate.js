@@ -1,19 +1,7 @@
-/** Front-end browse password gate. Password from `VITE_SITE_PASSWORD` (default `notes`). */
+/** Front-end gate: answer the complex-declaration quiz to unlock browsing. */
 
 const STORAGE_KEY = 'anonymous-fys-gate-unlocked';
 const GATE_MODE_CLASS = 'is-gate';
-const VOTE_CHOICE_KEY = 'anonymous-fys-gate-vote-choice';
-const VOTE_COUNTS_KEY = 'anonymous-fys-gate-vote-counts';
-
-export const SITE_PASSWORD = import.meta.env.VITE_SITE_PASSWORD || 'notes';
-
-const GATE_SATIRE_QUOTE =
-  '开发者反对的不是AI，是一些外行用AI来假装自己不需要理解，却要求别人为结果负责——最应该对开发者有用的东西，却成了外行免于理解、照常索要结果的许可证';
-
-const GATE_SATIRE_LINE =
-  '外行一经AI加持，便只在表层上套来套去——说法、工具、姿势轮番翻新，却从不向下沉一点真正的积累';
-
-/** @typedef {'for' | 'against'} GateVote */
 
 export function isUnlocked() {
   try {
@@ -31,10 +19,6 @@ export function unlock() {
   }
 }
 
-export function checkPassword(input) {
-  return String(input ?? '') === SITE_PASSWORD;
-}
-
 function enterGateMode() {
   document.documentElement.classList.add(GATE_MODE_CLASS);
 }
@@ -43,179 +27,84 @@ function leaveGateMode() {
   document.documentElement.classList.remove(GATE_MODE_CLASS);
 }
 
-function readJson(key, fallback) {
-  try {
-    const raw = localStorage.getItem(key);
-    if (!raw) return fallback;
-    return JSON.parse(raw);
-  } catch {
-    return fallback;
-  }
-}
-
-function writeJson(key, value) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    // private mode / quota — UI still works for this page load
-  }
-}
-
-/** @returns {GateVote | null} */
-function readVoteChoice() {
-  try {
-    const value = localStorage.getItem(VOTE_CHOICE_KEY);
-    if (value === 'for' || value === 'against') return value;
-    return null;
-  } catch {
-    return null;
-  }
-}
-
-/** @param {GateVote | null} choice */
-function writeVoteChoice(choice) {
-  try {
-    if (!choice) localStorage.removeItem(VOTE_CHOICE_KEY);
-    else localStorage.setItem(VOTE_CHOICE_KEY, choice);
-  } catch {
-    // ignore
-  }
-}
-
-function readVoteCounts() {
-  const counts = readJson(VOTE_COUNTS_KEY, { for: 0, against: 0 });
-  return {
-    for: Math.max(0, Number(counts?.for) || 0),
-    against: Math.max(0, Number(counts?.against) || 0),
-  };
-}
-
 /**
- * Toggle vote: first click selects, same button again clears, other button switches.
- * Counts live in localStorage (static Pages first cut; per-browser tally).
- * @param {GateVote} next
- */
-function applyVote(next) {
-  const current = readVoteChoice();
-  const counts = readVoteCounts();
-
-  if (current === next) {
-    counts[next] = Math.max(0, counts[next] - 1);
-    writeVoteChoice(null);
-  } else {
-    if (current) counts[current] = Math.max(0, counts[current] - 1);
-    counts[next] += 1;
-    writeVoteChoice(next);
-  }
-
-  writeJson(VOTE_COUNTS_KEY, counts);
-  return { choice: readVoteChoice(), counts: readVoteCounts() };
-}
-
-/**
- * @param {HTMLElement} root
- * @param {{ choice: GateVote | null, counts: { for: number, against: number } }} state
- */
-function paintVoteUi(root, state) {
-  const forBtn = root.querySelector('[data-gate-vote="for"]');
-  const againstBtn = root.querySelector('[data-gate-vote="against"]');
-  const forCount = root.querySelector('[data-gate-vote-count="for"]');
-  const againstCount = root.querySelector('[data-gate-vote-count="against"]');
-  if (!forBtn || !againstBtn || !forCount || !againstCount) return;
-
-  forCount.textContent = String(state.counts.for);
-  againstCount.textContent = String(state.counts.against);
-
-  forBtn.setAttribute('aria-pressed', state.choice === 'for' ? 'true' : 'false');
-  againstBtn.setAttribute('aria-pressed', state.choice === 'against' ? 'true' : 'false');
-  forBtn.classList.toggle('is-selected', state.choice === 'for');
-  againstBtn.classList.toggle('is-selected', state.choice === 'against');
-}
-
-/**
- * Render a 996.ICU-style manifesto + password prompt into `root`.
- * Calls `onSuccess` after a correct password (and after unlocking storage).
+ * Render a single complex-declaration quiz into `root`.
+ * Calls `onSuccess` after the correct option (and after unlocking storage).
  */
 export function renderGate(root, { onSuccess }) {
   enterGateMode();
 
   root.innerHTML = `
-    <div class="gate" role="dialog" aria-labelledby="gate-title" aria-modal="true">
+    <div class="gate" role="dialog" aria-labelledby="gate-quiz-title" aria-modal="true">
       <div class="gate-panel">
-        <header class="gate-manifesto">
-          <p class="gate-kicker">developers' lives matter</p>
-          <h1 id="gate-title" class="gate-punch">反对的不是AI</h1>
-          <figure class="gate-satire">
-            <img
-              class="gate-satire-image"
-              src="${import.meta.env.BASE_URL}notes-assets/gate/gate-ai-satire-simple.jpg"
-              alt="讽刺插画：玩具 demo 很爽；大数据量处理、逻辑完整、数据结构、内存管理——真功夫被质疑时开发者擦屁股"
-              width="1280"
-              height="720"
-              decoding="async"
-            />
-            <figcaption class="gate-satire-caption">玩具 demo 很爽；大数据量处理、逻辑完整、数据结构、内存管理——质疑真功夫时，总有人在擦屁股。</figcaption>
-          </figure>
-          <div class="gate-quote-row">
-            <blockquote class="gate-quote">
-              <p>${GATE_SATIRE_QUOTE}</p>
-              <p>${GATE_SATIRE_LINE}</p>
-            </blockquote>
-            <div class="gate-vote" role="group" aria-label="对该观点投票">
-              <button type="button" class="gate-vote-btn" data-gate-vote="for" aria-pressed="false">
-                <span class="gate-vote-label">赞成</span>
-                <span class="gate-vote-count" data-gate-vote-count="for">0</span>
-              </button>
-              <button type="button" class="gate-vote-btn" data-gate-vote="against" aria-pressed="false">
-                <span class="gate-vote-label">反对</span>
-                <span class="gate-vote-count" data-gate-vote-count="against">0</span>
-              </button>
-            </div>
+        <section class="gate-quiz" aria-labelledby="gate-quiz-title">
+          <p class="gate-kicker">准入测试 · 复杂声明</p>
+          <h2 id="gate-quiz-title" class="gate-quiz-title">
+            下面这个声明里，<code>f</code> 是什么？
+          </h2>
+          <pre class="gate-code"><code>int (*(*f)(int))[10];</code></pre>
+          <div class="gate-options" role="group" aria-label="选择 f 的类型">
+            <button type="button" class="gate-option" data-gate-option="a">
+              <span class="gate-option-key">A</span>
+              <span>一个函数：接受 <code>int</code>，返回「10 个 int 的数组」</span>
+            </button>
+            <button type="button" class="gate-option" data-gate-option="b">
+              <span class="gate-option-key">B</span>
+              <span>一个指向函数的指针：函数接受 <code>int</code>，返回「指向 10 个 int 数组的指针」</span>
+            </button>
+            <button type="button" class="gate-option" data-gate-option="c">
+              <span class="gate-option-key">C</span>
+              <span>一个指向数组的指针：数组的 10 个元素都是「接受 int 的函数指针」</span>
+            </button>
+            <button type="button" class="gate-option" data-gate-option="d">
+              <span class="gate-option-key">D</span>
+              <span>一个数组：10 个元素都是「指向函数的指针」，函数接受 int 返回 int</span>
+            </button>
           </div>
-        </header>
-        <form class="gate-form" id="gate-form" autocomplete="off">
-          <p class="gate-hint">输入站点口令以继续浏览笔记。</p>
-          <label class="gate-label" for="gate-password">口令</label>
-          <input
-            id="gate-password"
-            class="gate-input"
-            type="password"
-            name="password"
-            required
-            autofocus
-            spellcheck="false"
-          />
-          <p class="gate-error" id="gate-error" hidden>口令不正确</p>
-          <button type="submit" class="gate-submit">进入</button>
-        </form>
+          <p class="gate-explain" id="gate-explain" role="status" hidden></p>
+          <p class="gate-quiz-hint">提示：先找标识符，再按「右看、左看」由内向外读，括号会改变结合顺序。</p>
+        </section>
       </div>
     </div>
   `;
 
-  const form = root.querySelector('#gate-form');
-  const input = root.querySelector('#gate-password');
-  const error = root.querySelector('#gate-error');
-  const voteRoot = root.querySelector('.gate-vote');
+  const options = [...root.querySelectorAll('[data-gate-option]')];
+  const explain = root.querySelector('#gate-explain');
 
-  paintVoteUi(root, { choice: readVoteChoice(), counts: readVoteCounts() });
+  const CORRECT_OPTION = 'b';
+  const EXPLAIN_OK =
+    '正确。读法：f → *f 是指针 → (*f)(int) 说明它指向函数 → 该函数返回 (*)[10]，也就是指向 int[10] 的指针。对照：int (*g[10])(int) 才是「10 个函数指针的数组」。';
+  const EXPLAIN_HINT =
+    '不对。注意 (*f)(int) 这对括号：被括起来的是 *f，所以 f 首先是指针而不是函数；再看最外层的 [10] 挂在函数返回值上。';
+  let solved = false;
 
-  voteRoot?.addEventListener('click', (event) => {
-    const btn = event.target instanceof Element ? event.target.closest('[data-gate-vote]') : null;
+  root.querySelector('.gate-quiz')?.addEventListener('click', (event) => {
+    if (solved) return;
+    const btn = event.target instanceof Element ? event.target.closest('[data-gate-option]') : null;
     if (!btn) return;
-    const next = btn.getAttribute('data-gate-vote');
-    if (next !== 'for' && next !== 'against') return;
-    paintVoteUi(root, applyVote(next));
-  });
+    const pick = btn.getAttribute('data-gate-option');
 
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    if (!checkPassword(input.value)) {
-      error.hidden = false;
-      input.select();
+    if (pick !== CORRECT_OPTION) {
+      btn.classList.add('is-wrong');
+      explain.hidden = false;
+      explain.className = 'gate-explain is-bad';
+      explain.textContent = EXPLAIN_HINT;
       return;
     }
+
+    solved = true;
+    btn.classList.remove('is-wrong');
+    btn.classList.add('is-correct');
+    options.forEach((option) => {
+      option.disabled = true;
+    });
+    explain.hidden = false;
+    explain.className = 'gate-explain is-ok';
+    explain.textContent = EXPLAIN_OK;
     unlock();
-    leaveGateMode();
-    onSuccess();
+    window.setTimeout(() => {
+      leaveGateMode();
+      onSuccess();
+    }, 900);
   });
 }

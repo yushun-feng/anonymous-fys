@@ -1,4 +1,5 @@
 import { marked } from 'marked';
+import { rewriteNoteLinksInHtml } from './note-links.js';
 import markedKatex from 'marked-katex-extension';
 import hljs from 'highlight.js/lib/core';
 import cpp from 'highlight.js/lib/languages/cpp';
@@ -87,6 +88,19 @@ marked.use({
   gfm: true,
   breaks: false,
   renderer: {
+    image({ href, title, text }) {
+      let src = href || '';
+      if (src && !/^https?:\/\//i.test(src) && !src.startsWith('data:')) {
+        src = publicAssetUrl(src);
+      }
+      const alt = escapeAttr(text || title || '');
+      const titleAttr = title ? ` title="${escapeAttr(title)}"` : '';
+      const img = `<img src="${escapeAttr(src)}" alt="${alt}" loading="lazy" decoding="async"${titleAttr} />`;
+      if (src.includes('medical/figures/')) {
+        return `<figure class="med-fig">${img}</figure>\n`;
+      }
+      return `${img}\n`;
+    },
     code({ text, lang }) {
       const language = resolveLang(lang || '');
       if (language === 'mermaid') {
@@ -107,9 +121,35 @@ marked.use({
   },
 });
 
-/** @param {string} markdown */
-export function renderMarkdown(markdown) {
-  return marked.parse(normalizeMathDelimiters(markdown));
+/** @param {string} path */
+export function publicAssetUrl(path) {
+  const base = import.meta.env?.BASE_URL ?? '/';
+  const rel = path.startsWith('/') ? path.slice(1) : path;
+  return `${base}${rel}`;
+}
+
+/**
+ * Rewrite relative img src in HTML blocks (not only markdown ![]() syntax).
+ * @param {string} html
+ */
+function rewriteRelativeImgSrc(html) {
+  return html.replace(
+    /(<img\b[^>]*\bsrc=")(?!https?:\/\/|data:)([^"]+)(")/gi,
+    (_, pre, path, post) => `${pre}${publicAssetUrl(path)}${post}`,
+  );
+}
+
+/**
+ * @param {string} markdown
+ * @param {{ notePath?: string }} [options]
+ */
+export function renderMarkdown(markdown, options = {}) {
+  const html = marked.parse(normalizeMathDelimiters(markdown));
+  let out = rewriteRelativeImgSrc(html);
+  if (options.notePath) {
+    out = rewriteNoteLinksInHtml(out, options.notePath);
+  }
+  return out;
 }
 
 let mermaidInitialized = false;

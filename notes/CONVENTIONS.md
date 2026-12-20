@@ -65,6 +65,13 @@ updated: 2026-10-31 # ISO 日期 YYYY-MM-DD
 - 其他主题笔记宜短小、可检索：一题一文，避免无关杂记。
 - 代码块标明语言：`cpp`、`glsl`、`hlsl` 等，站点会做高亮。
 - **流程图 / 结构图**：优先用 ` ```mermaid ` 代码块（浏览页会渲染）；若环境无法渲染，可辅以 ASCII。图形学笔记（尤其管线章）宜配阶段流程图。
+- **示意图（时间轴 / 布局 / 区间对比 / 内存条带）统一用手写 SVG**，不要用 ASCII 拼字符。存放 `public/notes-assets/<topic>/<name>.svg`，正文用 `![说明](notes-assets/<topic>/<name>.svg)` + 一行斜体图注。风格固定如下，可复制 `notes-assets/cpp/storage-duration-timeline.svg` 为模板：
+  - 画布 `viewBox` + `width="100%"`，深色卡片底 `#0f172a`、圆角 `rx="14"`、描边 `#1e293b`
+  - 主色：蓝 `#60a5fa`、绿 `#34d399`、琥珀 `#fbbf24`、粉 `#f472b6`（`opacity="0.92"` 的圆角条带）
+  - 文字：主体 `#cbd5e1`、术语 `#64748b`、轴标签 `#94a3b8`、条内深色字 `#0b1220` 一类
+  - 左侧双语标签（中文 13px + 灰色英文 10px），条内写语义短句；关键时点用 `#334155` 虚线
+  - 字体栈 `ui-sans-serif, system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif`；不引外链字体、不用 JS，保证 Pages 下可直接显示
+  - 只表达关系/顺序时仍用 Mermaid；需要条带、坐标、精确布局时才上图
 - **数学公式**：浏览页用 KaTeX 渲染。推荐 `$...$`（行内）与 `$$...$$`（独立成行）；亦兼容 LaTeX 风格 `\(...\)` / `\[...\]`（站点会规范化后再渲染）。
 - **图形学侧栏**：`topic: graphics` 笔记页右侧为 WebGL 练习面板（VS/FS 或短 JS + 实时画布）；其他 topic 仍为 JS/TS/C++ Playground。
 - 可在正文中互链其他笔记。浏览站点路由以 frontmatter / 笔记 id 为准；**系列笔记优先用 `#/note/<id>`**（例如 `#/note/cpp/cpp-sort/00-roadmap`、`#/note/opensource/fcl/00-roadmap`），避免相对 `.md` 在 GitHub Pages 上 404。

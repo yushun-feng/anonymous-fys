@@ -1,0 +1,281 @@
+{
+  "sourceUrl": "https://www.makingsoftware.com/chapters",
+  "progress": { "finished": 24, "total": 31 },
+  "sections": [
+    {
+      "slug": "pixels-and-color",
+      "title": "Pixels and Color",
+      "titleZh": "像素与色彩",
+      "desc": "屏幕、色域、对比度与混合模式等「像素层」约束。",
+      "chapters": [
+        {
+          "slug": "how-a-screen-works",
+          "title": "How a screen works",
+          "titleZh": "屏幕如何工作",
+          "blurbZh": "液晶/自发光面板如何把电压变成你看到的图案。",
+          "order": 10
+        },
+        {
+          "slug": "color-spaces-models-and-gamuts",
+          "title": "Color spaces, models and gamuts",
+          "titleZh": "色彩空间、模型与色域",
+          "blurbZh": "RGB、HSL、感知均匀空间与设备能显示的色域边界。",
+          "order": 20
+        },
+        {
+          "slug": "color-contrast",
+          "title": "Color contrast",
+          "titleZh": "色彩对比度",
+          "blurbZh": "WCAG、相对亮度与可读性背后的度量方式。",
+          "order": 30
+        },
+        {
+          "slug": "blending-modes",
+          "title": "Blending modes",
+          "titleZh": "混合模式",
+          "blurbZh": "正片叠底、滤色等 Porter-Duff 与 Photoshop 式混合的数学。",
+          "order": 40
+        },
+        {
+          "slug": "digital-images",
+          "title": "Digital images",
+          "titleZh": "数字图像",
+          "blurbZh": "位深、通道、伽马与常见图像文件在存什么。",
+          "order": 50
+        },
+        {
+          "slug": "touch-screens",
+          "title": "Touch screens",
+          "titleZh": "触摸屏",
+          "blurbZh": "电容网格如何推断触点坐标并交给操作系统。",
+          "order": 60
+        }
+      ]
+    },
+    {
+      "slug": "fonts-and-vectors",
+      "title": "Fonts and Vectors",
+      "titleZh": "字体与矢量",
+      "desc": "贝塞尔、栅格化、SVG 与布尔运算。",
+      "chapters": [
+        {
+          "slug": "drawing-curves",
+          "title": "Drawing curves",
+          "titleZh": "绘制曲线",
+          "blurbZh": "贝塞尔曲线与控制点如何描述光滑形状。",
+          "order": 10
+        },
+        {
+          "slug": "rasterisation-and-anti-aliasing",
+          "title": "Rasterisation and anti-aliasing",
+          "titleZh": "栅格化与抗锯齿",
+          "blurbZh": "曲线落到方形像素网格上的取样与走样抑制。",
+          "order": 20
+        },
+        {
+          "slug": "scalable-vector-graphics",
+          "title": "Scalable Vector Graphics",
+          "titleZh": "可缩放矢量图（SVG）",
+          "blurbZh": "路径、视口与 SVG 作为一门「图形语言」的构成。",
+          "order": 30
+        },
+        {
+          "slug": "boolean-operations",
+          "title": "Boolean operations",
+          "titleZh": "布尔运算",
+          "blurbZh": "并、交、差如何组合矢量路径。",
+          "order": 40
+        }
+      ]
+    },
+    {
+      "slug": "3d-and-graphics",
+      "title": "3D and Graphics",
+      "titleZh": "三维与图形",
+      "desc": "GPU、Shader、光线与 SDF、后处理。",
+      "chapters": [
+        {
+          "slug": "how-does-a-gpu-work",
+          "title": "How does a GPU work?",
+          "titleZh": "GPU 如何工作",
+          "blurbZh": "并行、管线阶段与为何图形要走专用芯片。",
+          "order": 10
+        },
+        {
+          "slug": "shaders",
+          "title": "Shaders",
+          "titleZh": "着色器",
+          "blurbZh": "顶点/片元程序如何改写几何与像素。",
+          "order": 20
+        },
+        {
+          "slug": "rays-and-sdfs",
+          "title": "Rays and SDFs",
+          "titleZh": "光线与有向距离场",
+          "blurbZh": "射线步进与 SDF 另外一种「描述三维形状」的方式。",
+          "order": 30
+        },
+        {
+          "slug": "blurs-noise-and-other-effects",
+          "title": "Blurs, noise and other effects",
+          "titleZh": "模糊、噪声与其他效果",
+          "blurbZh": "卷积核、高斯模糊与程序化噪声的直觉。",
+          "order": 40
+        }
+      ]
+    },
+    {
+      "slug": "ai",
+      "title": "AI",
+      "titleZh": "人工智能",
+      "desc": "神经网络、Transformer 与训练直觉。",
+      "chapters": [
+        {
+          "slug": "neural-nets-and-transformers",
+          "title": "Neural nets and transformers",
+          "titleZh": "神经网络与 Transformer",
+          "blurbZh": "层、注意力与张量数据怎样堆成现代模型。",
+          "order": 10
+        },
+        {
+          "slug": "gradient-descent-and-backpropagation",
+          "title": "Gradient descent and backpropagation",
+          "titleZh": "梯度下降与反向传播",
+          "blurbZh": "损失曲面、链式法则与参数更新的一轮训练。",
+          "order": 20
+        }
+      ]
+    },
+    {
+      "slug": "data-and-compression",
+      "title": "Data and Compression",
+      "titleZh": "数据与压缩",
+      "desc": "二进制、熵、压缩与存储。",
+      "chapters": [
+        {
+          "slug": "bits-bytes-and-binary",
+          "title": "Bits, bytes and binary",
+          "titleZh": "位、字节与二进制",
+          "blurbZh": "为何用 0/1 能编码一切，以及字节序等习惯。",
+          "order": 10
+        },
+        {
+          "slug": "entropy-and-compression",
+          "title": "Entropy and compression",
+          "titleZh": "熵与压缩",
+          "blurbZh": "信息的冗余度与无损/有损压缩的界限。",
+          "order": 20
+        },
+        {
+          "slug": "cryptography",
+          "title": "Cryptography",
+          "titleZh": "密码学",
+          "blurbZh": "对称、非对称与散列在现代系统里的分工。",
+          "order": 30,
+          "slugNote": "若 404 请在官方目录核对 slug"
+        },
+        {
+          "slug": "how-an-ssd-works",
+          "title": "How an SSD works",
+          "titleZh": "SSD 如何工作",
+          "blurbZh": "闪存页块、控制器磨损均衡与持久化存储。",
+          "order": 40,
+          "slugNote": "若 404 请在官方目录核对 slug"
+        }
+      ]
+    },
+    {
+      "slug": "networking-and-the-web",
+      "title": "Networking and The Web",
+      "titleZh": "网络与万维网",
+      "desc": "协议、互联网与浏览器栈。",
+      "chapters": [
+        {
+          "slug": "wires-and-bits",
+          "title": "Wires and bits",
+          "titleZh": "线缆与比特",
+          "blurbZh": "信号如何在物理媒介上承载 0 和 1。",
+          "order": 10,
+          "slugNote": "若 404 请在官方目录核对 slug"
+        },
+        {
+          "slug": "the-internet",
+          "title": "The internet",
+          "titleZh": "互联网",
+          "blurbZh": "路由、分组交换与「网」如何织成全球连通。",
+          "order": 20,
+          "slugNote": "若 404 请在官方目录核对 slug"
+        },
+        {
+          "slug": "how-browsers-work",
+          "title": "How browsers work",
+          "titleZh": "浏览器如何工作",
+          "blurbZh": "从 URL 到渲染树、绘制与脚本执行的流水线。",
+          "order": 30,
+          "slugNote": "若 404 请在官方目录核对 slug"
+        }
+      ]
+    },
+    {
+      "slug": "compilers-and-code",
+      "title": "Compilers and Code",
+      "titleZh": "编译与代码",
+      "desc": "何为代码、编译/解释与性能。",
+      "chapters": [
+        {
+          "slug": "what-is-code",
+          "title": "What is code?",
+          "titleZh": "何谓代码",
+          "blurbZh": "从机器码到高级语言，人话如何落到可执行指令。",
+          "order": 10
+        },
+        {
+          "slug": "compilers-and-interpreters",
+          "title": "Compilers and interpreters",
+          "titleZh": "编译器与解释器",
+          "blurbZh": "翻译一整程序 vs 边读边执行的两类运行方式。",
+          "order": 20
+        },
+        {
+          "slug": "what-makes-code-fast",
+          "title": "What makes code fast?",
+          "titleZh": "什么让代码更快",
+          "blurbZh": "时间与空间复杂度、缓存与算法取舍。",
+          "order": 30
+        }
+      ]
+    },
+    {
+      "slug": "misc",
+      "title": "Misc",
+      "titleZh": "杂项",
+      "desc": "正则、二维码、量子计算等专题。",
+      "chapters": [
+        {
+          "slug": "regular-expressions",
+          "title": "Regular expressions",
+          "titleZh": "正则表达式",
+          "blurbZh": "有限自动机视角下的模式匹配。",
+          "order": 10,
+          "slugNote": "若 404 请在官方目录核对 slug"
+        },
+        {
+          "slug": "qr-codes",
+          "title": "QR codes",
+          "titleZh": "二维码",
+          "blurbZh": "纠错码与模块排布如何把数据印成方块。",
+          "order": 20,
+          "slugNote": "若 404 请在官方目录核对 slug"
+        },
+        {
+          "slug": "quantum-computing",
+          "title": "Quantum computing",
+          "titleZh": "量子计算",
+          "blurbZh": "量子比特、叠加与少数专用算法直觉。",
+          "order": 30,
+          "slugNote": "若 404 请在官方目录核对 slug"
+        }
+      ]
+    }
+  ]
+}

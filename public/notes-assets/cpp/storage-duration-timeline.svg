@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="100%" role="img" aria-label="四种存储期的存活区间示意图">
+  <rect x="0" y="0" width="900" height="320" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- 关键时点虚线 -->
+  <g stroke="#334155" stroke-width="1" stroke-dasharray="3 5">
+    <line x1="150" y1="78" x2="150" y2="286"/>
+    <line x1="234" y1="78" x2="234" y2="286"/>
+    <line x1="346" y1="78" x2="346" y2="286"/>
+    <line x1="514" y1="78" x2="514" y2="286"/>
+    <line x1="696" y1="78" x2="696" y2="286"/>
+  </g>
+
+  <!-- 顶部时点标签 -->
+  <g fill="#94a3b8" font-family="ui-sans-serif, system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" text-anchor="middle">
+    <text x="150" y="58">进程启动</text>
+    <text x="234" y="58">线程启动</text>
+    <text x="346" y="58">进入块</text>
+    <text x="514" y="58">离开块</text>
+    <text x="696" y="58">线程结束</text>
+    <text x="850" y="58">进程结束</text>
+  </g>
+
+  <!-- 时间轴基线 -->
+  <line x1="150" y1="70" x2="850" y2="70" stroke="#475569" stroke-width="2"/>
+  <path d="M850 70 l-8 -4 v8 z" fill="#475569"/>
+  <text x="862" y="74" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">时间</text>
+
+  <!-- 行标签 -->
+  <g font-family="ui-sans-serif, system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13" fill="#cbd5e1">
+    <text x="26" y="116">静态</text>
+    <text x="26" y="132" fill="#64748b" font-size="10">static</text>
+
+    <text x="26" y="166">线程</text>
+    <text x="26" y="182" fill="#64748b" font-size="10">thread_local</text>
+
+    <text x="26" y="216">自动</text>
+    <text x="26" y="232" fill="#64748b" font-size="10">automatic</text>
+
+    <text x="26" y="266">动态</text>
+    <text x="26" y="282" fill="#64748b" font-size="10">dynamic</text>
+  </g>
+
+  <!-- 静态存储期 -->
+  <rect x="150" y="100" width="700" height="26" rx="7" fill="#60a5fa" opacity="0.92"/>
+  <text x="500" y="118" text-anchor="middle" fill="#0b1220" font-family="ui-sans-serif, system-ui, 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600">程序全程存活（全局 / static 局部 / 字面量）</text>
+
+  <!-- 线程存储期 -->
+  <rect x="234" y="150" width="462" height="26" rx="7" fill="#34d399" opacity="0.92"/>
+  <text x="465" y="168" text-anchor="middle" fill="#062a1f" font-family="ui-sans-serif, system-ui, 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600">跟随线程：每线程一份</text>
+
+  <!-- 自动存储期 -->
+  <rect x="346" y="200" width="168" height="26" rx="7" fill="#fbbf24" opacity="0.92"/>
+  <text x="430" y="218" text-anchor="middle" fill="#2a1c02" font-family="ui-sans-serif, system-ui, 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600">块内存活</text>
+
+  <!-- 动态存储期 -->
+  <rect x="368" y="250" width="460" height="26" rx="7" fill="#f472b6" opacity="0.92"/>
+  <text x="598" y="268" text-anchor="middle" fill="#2a0716" font-family="ui-sans-serif, system-ui, 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600">new → delete（由代码决定）</text>
+</svg>

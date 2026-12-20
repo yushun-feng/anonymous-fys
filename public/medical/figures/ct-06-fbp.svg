@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 200" role="img" aria-label="FBP pipeline">
+  <rect width="100%" height="100%" fill="#1e2a38"/>
+  <text x="300" y="24" text-anchor="middle" fill="#d8e4ee" font-size="14" font-family="sans-serif">Fig 2-2 FBP</text>
+  <text x="56" y="100" text-anchor="middle" fill="#aab" font-size="11">sino</text>
+  <text x="166" y="100" text-anchor="middle" fill="#aab" font-size="11">ramp</text>
+  <text x="281" y="100" text-anchor="middle" fill="#aab" font-size="11">IFFT</text>
+  <text x="396" y="100" text-anchor="middle" fill="#aab" font-size="11">BP</text>
+  <circle cx="530" cy="90" r="22" fill="#3a5068"/>
+  <text x="530" y="130" text-anchor="middle" fill="#7dce9f" font-size="10">image</text>
+</svg>

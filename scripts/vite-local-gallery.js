@@ -12,6 +12,11 @@ import {
   getCachedPosterPath,
   isPosterCacheName,
 } from './local-gallery-poster.js';
+import {
+  getCachedCompatPath,
+  kickCompatVideo,
+  sniffVideoCodec,
+} from './local-gallery-compat.js';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const REPO_ROOT = resolve(__dirname, '..');
@@ -54,6 +59,7 @@ export function localGalleryPlugin() {
       const mode = server.config.mode;
       const bootRoot = resolveGalleryRoot(envDir, mode);
       logRootOnce(bootRoot, resolveAlbumLayout(bootRoot));
+      attachGalleryFolderWatch(server, () => resolveGalleryRoot(envDir, mode));
 
       server.middlewares.use((req, res, next) => {
         const rawUrl = req.url || '';
@@ -86,8 +92,40 @@ export function localGalleryPlugin() {
           return;
         }
 
+        if (subPath === 'events' || subPath === 'events/') {
+          handleGalleryEvents(req, res);
+          return;
+        }
+
         if (!subPath || subPath === 'index.json') {
-          sendJson(res, buildIndex(layout));
+          const payload = getCachedGalleryJson(layout.root, '__index__', () => buildIndex(layout));
+          sendJson(res, payload);
+          return;
+        }
+
+        if (subPath === 'rhythm/index.json' || subPath === 'rhythm/index.json/') {
+          const payload = getCachedGalleryJson(layout.root, '__rhythm__', () => buildRhythmIndex(layout.root));
+          sendJson(res, payload);
+          return;
+        }
+
+        const rhythmFileMatch = /^rhythm\/([^/]+)$/i.exec(subPath);
+        if (rhythmFileMatch) {
+          const rhythmDir = join(layout.root, 'rhythm');
+          if (!existsSync(rhythmDir)) {
+            res.statusCode = 404;
+            res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+            res.end('Not found');
+            return;
+          }
+          const filePath = safeResolveUnder(rhythmDir, rhythmFileMatch[1]);
+          if (!filePath || !existsSync(filePath) || !statSync(filePath).isFile()) {
+            res.statusCode = 404;
+            res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+            res.end('Not found');
+            return;
+          }
+          streamFile(req, res, filePath, { cacheControl: 'no-store' });
           return;
         }
 
@@ -102,7 +140,9 @@ export function localGalleryPlugin() {
             res.end('Not found');
             return;
           }
-          const items = listMedia(albumDir, albumId);
+          const items = getCachedGalleryJson(layout.root, `album:${albumId}`, () =>
+            listMedia(albumDir, albumId),
+          );
           sendJson(res, {
             id: albumId,
             items,
@@ -116,6 +156,13 @@ export function localGalleryPlugin() {
         const posterMatch = /^albums\/([^/]+)\/poster\/(.+)$/i.exec(subPath);
         if (posterMatch) {
           void handlePoster(req, res, layout, posterMatch[1], posterMatch[2]);
+          return;
+        }
+
+        // HEVC / Hi10P → cached H.264: /__local/gallery/albums/<id>/compat/<videofile>
+        const compatMatch = /^albums\/([^/]+)\/compat\/(.+)$/i.exec(subPath);
+        if (compatMatch) {
+          handleCompat(req, res, layout, compatMatch[1], compatMatch[2], rawUrl);
           return;
         }
 
@@ -281,7 +328,7 @@ function buildIndex(layout) {
   const albumSpecs = [];
 
   if (layout.mode === 'direct') {
-    const rootItems = listMedia(layout.root);
+    const rootItems = listMedia(layout.root, undefined, { recursive: false });
     if (rootItems.length) {
       albumSpecs.push({
         id: '__root__',
@@ -301,7 +348,9 @@ function buildIndex(layout) {
   }
 
   for (const spec of albumSpecs) {
-    const items = listMedia(spec.dir, spec.id);
+    const items = listMedia(spec.dir, spec.id, {
+      recursive: spec.id !== '__root__',
+    });
     const coverItem = pickCover(items);
     payload.albums.push({
       id: spec.id,
@@ -332,33 +381,290 @@ function pickCover(items) {
 }
 
 /**
+ * List image/video files under `dir`. With `recursive`, includes nested subfolders (paths use `/` in API).
  * @param {string} dir
  * @param {string} [albumId]
+ * @param {{ recursive?: boolean }} [opts]
  */
-function listMedia(dir, albumId) {
+function listMedia(dir, albumId, opts = {}) {
   if (!existsSync(dir)) return [];
+  const recursive = opts.recursive !== false;
   /** @type {{ name: string, kind: 'image' | 'video', poster?: string | null }[]} */
   const items = [];
-  for (const name of readdirSync(dir)) {
-    if (isPosterCacheName(name) || name.startsWith('.')) continue;
-    const abs = join(dir, name);
+
+  /** @param {string} currentDir @param {string} relPrefix */
+  const walk = (currentDir, relPrefix) => {
+    let entries;
     try {
-      if (!statSync(abs).isFile()) continue;
+      entries = readdirSync(currentDir, { withFileTypes: true });
     } catch {
-      continue;
+      return;
     }
-    const ext = extname(name).toLowerCase();
-    if (IMAGE_EXT.has(ext)) items.push({ name, kind: 'image' });
-    else if (VIDEO_EXT.has(ext)) {
-      /** @type {{ name: string, kind: 'image' | 'video', poster?: string | null }} */
-      const item = { name, kind: 'video' };
-      if (albumId) {
-        item.poster = `${LOCAL_PREFIX}/albums/${encodeURIComponent(albumId)}/poster/${encodeURIComponent(name)}`;
+    for (const ent of entries) {
+      if (ent.name.startsWith('.') || isPosterCacheName(ent.name)) continue;
+      const abs = join(currentDir, ent.name);
+      const rel = relPrefix ? `${relPrefix}/${ent.name}` : ent.name;
+      if (ent.isDirectory()) {
+        if (!recursive || ent.name === CACHE_DIR_NAME) continue;
+        walk(abs, rel);
+        continue;
       }
-      items.push(item);
+      if (!ent.isFile()) continue;
+      const ext = extname(ent.name).toLowerCase();
+      if (IMAGE_EXT.has(ext)) items.push({ name: rel, kind: 'image' });
+      else if (VIDEO_EXT.has(ext)) {
+        /** @type {{ name: string, kind: 'image' | 'video', poster?: string | null }} */
+        const item = { name: rel, kind: 'video' };
+        if (albumId) {
+          item.poster = `${LOCAL_PREFIX}/albums/${encodeURIComponent(albumId)}/poster/${encodeURIComponent(rel)}`;
+        }
+        items.push(item);
+      }
+    }
+  };
+
+  walk(dir, '');
+  return items.sort((a, b) => a.name.localeCompare(b.name, 'en'));
+}
+
+/** Matches local-gallery-poster cache folder name; skipped when recursing albums. */
+const CACHE_DIR_NAME = '.gallery-cache';
+
+const RHYTHM_SLOT_ALIASES = {
+  up: new Set(['up', 'stroke-up', 'shang', '上', 'upstroke', 'in', 'jin', '进']),
+  down: new Set(['down', 'stroke-down', 'xia', '下', 'downstroke', 'out', 'chu', '出']),
+  hold: new Set(['hold', 'stop', '停', 'pause', 'holdstroke', 'edge']),
+};
+
+/**
+ * @param {string} galleryRoot GALLERY_ROOT
+ * @returns {{ mode: 'photo' | 'svg', up: string | null, down: string | null, hold: string | null, hint: string }}
+ */
+function buildRhythmIndex(galleryRoot) {
+  const rhythmDir = join(galleryRoot, 'rhythm');
+  const emptyHint = '在媒体根创建 rhythm/，放 up.* 与 down.*（撸上/撸下实拍），或写 manifest.json';
+  if (!existsSync(rhythmDir) || !statSync(rhythmDir).isDirectory()) {
+    return { mode: 'svg', up: null, down: null, hold: null, hint: emptyHint };
+  }
+
+  const manifestPath = join(rhythmDir, 'manifest.json');
+  if (existsSync(manifestPath)) {
+    try {
+      const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+      const up = rhythmManifestUrl(galleryRoot, manifest.up);
+      const down = rhythmManifestUrl(galleryRoot, manifest.down);
+      const hold = rhythmManifestUrl(galleryRoot, manifest.hold) || down;
+      if (up && down) {
+        return {
+          mode: 'photo',
+          up,
+          down,
+          hold,
+          hint: 'rhythm/manifest.json',
+        };
+      }
+    } catch {
+      /* fall through to filename scan */
     }
   }
-  return items.sort((a, b) => a.name.localeCompare(b.name, 'en'));
+
+  /** @type {Record<'up' | 'down' | 'hold', string | null>} */
+  const found = { up: null, down: null, hold: null };
+  let names;
+  try {
+    names = readdirSync(rhythmDir);
+  } catch {
+    return { mode: 'svg', up: null, down: null, hold: null, hint: emptyHint };
+  }
+  for (const name of names) {
+    const ext = extname(name).toLowerCase();
+    if (!IMAGE_EXT.has(ext)) continue;
+    const base = name.slice(0, -ext.length).toLowerCase();
+    for (const slot of /** @type {const} */ (['up', 'down', 'hold'])) {
+      if (RHYTHM_SLOT_ALIASES[slot].has(base) && !found[slot]) {
+        found[slot] = `${LOCAL_PREFIX}/rhythm/${encodeURIComponent(name)}`;
+      }
+    }
+  }
+  if (found.up && found.down) {
+    return {
+      mode: 'photo',
+      up: found.up,
+      down: found.down,
+      hold: found.hold || found.down,
+      hint: 'rhythm/ 实拍图',
+    };
+  }
+  return { mode: 'svg', up: found.up, down: found.down, hold: found.hold, hint: emptyHint };
+}
+
+/**
+ * @param {string} galleryRoot
+ * @param {unknown} value
+ * @returns {string | null}
+ */
+function rhythmManifestUrl(galleryRoot, value) {
+  if (typeof value !== 'string' || !value.trim()) return null;
+  const v = value.trim().replace(/\\/g, '/');
+  if (v.startsWith('http://') || v.startsWith('https://') || v.startsWith(LOCAL_PREFIX)) return v;
+  if (v.startsWith('albums/')) {
+    const rest = v.slice('albums/'.length);
+    const slash = rest.indexOf('/');
+    if (slash <= 0) return null;
+    const albumId = rest.slice(0, slash);
+    const fileRel = rest.slice(slash + 1);
+    const albumDir = join(galleryRoot, 'albums', albumId);
+    if (!existsSync(albumDir)) {
+      const altDir = join(galleryRoot, albumId);
+      if (existsSync(altDir)) {
+        return `${LOCAL_PREFIX}/albums/${encodeURIComponent(albumId)}/${fileRel
+          .split('/')
+          .map((p) => encodeURIComponent(p))
+          .join('/')}`;
+      }
+    }
+    return `${LOCAL_PREFIX}/albums/${encodeURIComponent(albumId)}/${fileRel
+      .split('/')
+      .map((p) => encodeURIComponent(p))
+      .join('/')}`;
+  }
+  return `${LOCAL_PREFIX}/rhythm/${encodeURIComponent(v)}`;
+}
+
+/** Dev middleware JSON cache — avoids re-walking huge folders on every thumb/index request. */
+/** @type {Map<string, { at: number, payload: unknown }>} */
+const galleryJsonCache = new Map();
+const GALLERY_JSON_CACHE_MS = 5000;
+
+function galleryCacheKey(root, id) {
+  return `${root}\0${id}`;
+}
+
+/** @template T @param {string} root @param {string} id @param {() => T} build @returns {T} */
+function getCachedGalleryJson(root, id, build) {
+  const key = galleryCacheKey(root, id);
+  const hit = galleryJsonCache.get(key);
+  const now = Date.now();
+  if (hit && now - hit.at < GALLERY_JSON_CACHE_MS) return /** @type {T} */ (hit.payload);
+  const payload = build();
+  galleryJsonCache.set(key, { at: now, payload });
+  return payload;
+}
+
+function bustGalleryJsonCache() {
+  galleryJsonCache.clear();
+}
+
+/** @type {Set<import('http').ServerResponse>} */
+const gallerySseClients = new Set();
+/** @type {ReturnType<typeof setTimeout> | null} */
+let galleryNotifyTimer = null;
+
+function scheduleGalleryFolderNotify() {
+  if (galleryNotifyTimer) clearTimeout(galleryNotifyTimer);
+  galleryNotifyTimer = setTimeout(() => {
+    galleryNotifyTimer = null;
+    bustGalleryJsonCache();
+    broadcastGallerySse({ type: 'change', at: Date.now() });
+  }, 450);
+}
+
+/**
+ * @param {import('http').IncomingMessage} req
+ * @param {import('http').ServerResponse} res
+ */
+function handleGalleryEvents(req, res) {
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    res.statusCode = 405;
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    res.end('Use GET');
+    return;
+  }
+  if (req.method === 'HEAD') {
+    res.statusCode = 200;
+    res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+    res.end();
+    return;
+  }
+  res.writeHead(200, {
+    'Content-Type': 'text/event-stream; charset=utf-8',
+    'Cache-Control': 'no-store, no-transform',
+    Connection: 'keep-alive',
+  });
+  res.write(': gallery-watch\n\n');
+  gallerySseClients.add(res);
+  const drop = () => {
+    gallerySseClients.delete(res);
+  };
+  req.on('close', drop);
+  res.on('close', drop);
+}
+
+/** @param {Record<string, unknown>} payload */
+function broadcastGallerySse(payload) {
+  const line = `data: ${JSON.stringify(payload)}\n\n`;
+  for (const client of gallerySseClients) {
+    try {
+      client.write(line);
+    } catch {
+      gallerySseClients.delete(client);
+    }
+  }
+}
+
+/** @param {string} absPath */
+function shouldIgnoreGalleryWatchPath(absPath) {
+  const rel = absPath.replace(/\\/g, '/');
+  if (rel.includes(`/${CACHE_DIR_NAME}/`) || rel.endsWith(`/${CACHE_DIR_NAME}`)) return true;
+  if (isPosterCacheName(rel.split('/').pop() || '')) return true;
+  const base = rel.split('/').pop() || '';
+  if (base.startsWith('.')) return true;
+  return false;
+}
+
+/**
+ * Watch GALLERY_ROOT via Vite's chokidar instance (recursive on supported platforms).
+ * @param {import('vite').ViteDevServer} server
+ * @param {() => string} resolveRoot
+ */
+function attachGalleryFolderWatch(server, resolveRoot) {
+  let watchedRoot = '';
+  /** @type {((event: string, file: string) => void) | null} */
+  let watchHandler = null;
+
+  const attach = (root) => {
+    if (!root || !existsSync(root)) return;
+    const normalized = resolve(root);
+    if (normalized === watchedRoot) return;
+    if (watchedRoot) {
+      try {
+        server.watcher.unwatch(watchedRoot);
+      } catch {
+        /* ignore */
+      }
+      if (watchHandler) server.watcher.off('all', watchHandler);
+    }
+    watchedRoot = normalized;
+    try {
+      server.watcher.add(watchedRoot);
+    } catch (err) {
+      console.warn(`[local-gallery] could not watch media root: ${watchedRoot}`, err);
+      watchedRoot = '';
+      return;
+    }
+    watchHandler = (event, file) => {
+      const abs = resolve(file);
+      const rel = relative(watchedRoot, abs);
+      if (rel.startsWith('..') || isAbsolute(rel)) return;
+      if (shouldIgnoreGalleryWatchPath(abs)) return;
+      if (event !== 'add' && event !== 'unlink' && event !== 'change') return;
+      scheduleGalleryFolderNotify();
+    };
+    server.watcher.on('all', watchHandler);
+    console.info(`[local-gallery] folder watch: ${watchedRoot}`);
+  };
+
+  attach(resolveRoot());
 }
 
 /**
@@ -407,6 +713,101 @@ function handlePoster(req, res, layout, albumId, videoName) {
   res.end();
 }
 
+/**
+ * Probe or stream a browser-playable rendition.
+ * `?probe=1` is JSON status. `?force=1` transcodes even when the source looks like AVC.
+ * @param {import('http').IncomingMessage} req
+ * @param {import('http').ServerResponse} res
+ * @param {{ root: string, albumsParent: string, mode: string }} layout
+ * @param {string} albumId
+ * @param {string} videoName
+ * @param {string} rawUrl
+ */
+function handleCompat(req, res, layout, albumId, videoName, rawUrl) {
+  const videoPath = resolveAlbumVideo(layout, albumId, videoName);
+  if (!videoPath) {
+    res.statusCode = 404;
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    res.end('Not found');
+    return;
+  }
+
+  const query = rawUrl.split('?', 2)[1] || '';
+  const params = new URLSearchParams(query);
+  const probe = params.has('probe');
+  const force = params.has('force');
+  const info = sniffVideoCodec(videoPath);
+  const cached = getCachedCompatPath(videoPath);
+  const needsTranscode = force || !info.browser;
+
+  if (!needsTranscode) {
+    if (probe) {
+      sendJson(res, {
+        codec: info.codec,
+        browser: true,
+        ready: true,
+        direct: true,
+        percent: 100,
+        error: null,
+      });
+      return;
+    }
+    streamFile(req, res, videoPath);
+    return;
+  }
+
+  if (cached) {
+    if (probe) {
+      sendJson(res, {
+        codec: info.codec,
+        browser: info.browser,
+        ready: true,
+        direct: false,
+        percent: 100,
+        error: null,
+      });
+      return;
+    }
+    streamFile(req, res, cached, { cacheControl: 'private, max-age=86400' });
+    return;
+  }
+
+  const job = kickCompatVideo(videoPath, { restart: force });
+  if (probe || (req.method || 'GET').toUpperCase() === 'GET') {
+    sendJson(
+      res,
+      {
+        codec: info.codec,
+        browser: false,
+        ready: false,
+        direct: false,
+        percent: job.percent,
+        error: job.error,
+      },
+      job.error ? 500 : 202,
+    );
+  }
+}
+
+/**
+ * @param {{ root: string, albumsParent: string, mode: string }} layout
+ * @param {string} albumId
+ * @param {string} videoName
+ * @returns {string | null}
+ */
+function resolveAlbumVideo(layout, albumId, videoName) {
+  const albumDir = resolveAlbumDir(layout, albumId);
+  if (!albumDir) return null;
+  const videoPath = safeResolveUnder(albumDir, videoName);
+  if (!videoPath || !existsSync(videoPath) || !statSync(videoPath).isFile()) return null;
+  const ext = extname(videoPath).toLowerCase();
+  if (!VIDEO_EXT.has(ext)) return null;
+  if (videoName.split(/[/\\]/).some((p) => isPosterCacheName(p) || p === '.gallery-cache')) {
+    return null;
+  }
+  return videoPath;
+}
+
 /** @param {string} s */
 function safeDecodeURIComponent(s) {
   try {
@@ -429,9 +830,10 @@ function safeResolveUnder(root, subPath) {
   return abs;
 }
 
-/** Max bytes for an open-ended Range (bytes=N-) so multi-GB files don't stall first paint. */
-const OPEN_RANGE_CHUNK = 2 * 1024 * 1024;
-
+/** Max bytes for an open-ended Range on non-video assets only. */
+const OPEN_RANGE_CHUNK = 4 * 1024 * 1024;
+const STREAM_READ_HIGH_WATER = 512 * 1024;
+const VIDEO_STREAM_HIGH_WATER = 1024 * 1024;
 /**
  * Stream a local file; supports Range for video seeking. Handles HEAD, abort, errors.
  * @param {import('http').IncomingMessage} req
@@ -453,7 +855,8 @@ function streamFile(req, res, filePath, opts = {}) {
   }
 
   res.setHeader('Accept-Ranges', 'bytes');
-  res.setHeader('Cache-Control', opts.cacheControl || 'no-store');
+  const defaultCache = VIDEO_EXT.has(ext) ? 'private, max-age=3600' : 'no-store';
+  res.setHeader('Cache-Control', opts.cacheControl || defaultCache);
   res.setHeader('Content-Type', type);
   // Help Chromium treat local mp4 as seekable media.
   res.setHeader('Content-Disposition', 'inline');
@@ -480,10 +883,23 @@ function streamFile(req, res, filePath, opts = {}) {
       res.end();
       return;
     }
-    start = m[1] === '' ? 0 : Number(m[1]);
-    end = m[2] === '' ? size - 1 : Number(m[2]);
-    // Cap open-ended ranges so the first response returns quickly on large files.
-    if (m[2] === '' && end - start + 1 > OPEN_RANGE_CHUNK) {
+    if (m[1] === '') {
+      // Suffix range `bytes=-N` means the last N bytes (browsers use it to read trailing moov).
+      const suffix = Number(m[2]);
+      if (!Number.isFinite(suffix) || suffix <= 0) {
+        res.statusCode = 416;
+        res.setHeader('Content-Range', `bytes */${size}`);
+        res.end();
+        return;
+      }
+      start = Math.max(0, size - suffix);
+      end = size - 1;
+    } else {
+      start = Number(m[1]);
+      end = m[2] === '' ? size - 1 : Number(m[2]);
+    }
+    // Video: never chop open-ended Range — chunked 206 responses cause visible stutter in dev.
+    if (m[2] === '' && !VIDEO_EXT.has(ext) && end - start + 1 > OPEN_RANGE_CHUNK) {
       end = start + OPEN_RANGE_CHUNK - 1;
     }
     if (Number.isNaN(start) || Number.isNaN(end) || start < 0 || end < start || start >= size) {
@@ -506,7 +922,11 @@ function streamFile(req, res, filePath, opts = {}) {
     return;
   }
 
-  const stream = createReadStream(filePath, { start, end });
+  const stream = createReadStream(filePath, {
+    start,
+    end,
+    highWaterMark: VIDEO_EXT.has(ext) ? VIDEO_STREAM_HIGH_WATER : STREAM_READ_HIGH_WATER,
+  });
   const onClose = () => {
     stream.destroy();
   };
@@ -585,6 +1005,8 @@ async function handleFetch(req, res, layout) {
     sendJson(res, result, 502);
     return;
   }
+  bustGalleryJsonCache();
+  scheduleGalleryFolderNotify();
   sendJson(res, result);
 }
 

@@ -127,6 +127,8 @@ int add(int x, int y)
 
 同一程序中，普通函数定义只能有一份（One Definition Rule，ODR）；声明可以有多份，且应一致。
 
+声明本身的完整语法（说明符序列、声明符、`const` 落点、复杂声明读法）见 [声明语法结构](#/note/cpp/declaration-syntax)。
+
 ### 多文件与翻译单元
 
 每个 `.cpp` 经预处理后大致对应一个**翻译单元**，分开编译成 `.o`/`.obj`，再链接。

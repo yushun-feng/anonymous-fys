@@ -603,19 +603,25 @@ export function bindCodeBlockActions(browseRoot) {
 /**
  * @param {HTMLElement} shell
  */
+function fabLabelForSidePanel() {
+  const mode = document.documentElement.dataset.sidePanel || 'playground';
+  if (mode === 'ai-chat') return { text: 'AI 对话', title: '展开 AI 对话侧栏' };
+  if (mode === 'graphics-lab') return { text: 'WebGL 练习', title: '展开 WebGL 练习面板' };
+  return { text: 'Playground', title: '展开代码 Playground' };
+}
+
 function syncExpandFab(shell) {
   let fab = shell.querySelector('[data-pg-expand]');
   if (!shell.classList.contains('is-playground-collapsed')) {
     fab?.remove();
     return;
   }
+  const { text, title } = fabLabelForSidePanel();
   if (!fab) {
     fab = document.createElement('button');
     fab.type = 'button';
     fab.className = 'playground-expand-fab';
     fab.setAttribute('data-pg-expand', '');
-    fab.textContent = 'Playground';
-    fab.title = '展开代码 Playground';
     fab.addEventListener('click', () => {
       shell.classList.remove('is-playground-collapsed');
       setCollapsed(false);
@@ -623,6 +629,8 @@ function syncExpandFab(shell) {
     });
     shell.appendChild(fab);
   }
+  fab.textContent = text;
+  fab.title = title;
 }
 
 /**
@@ -705,6 +713,8 @@ export function bindPlaygroundChrome(shell, splitter, pane) {
   } catch {
     /* ignore */
   }
+
+  document.addEventListener('anonymous-fys:side-collapsed', () => syncExpandFab(shell));
 
   void pane;
 }

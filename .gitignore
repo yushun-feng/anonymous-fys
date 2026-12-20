@@ -16,6 +16,24 @@ dist/
 !/private/gallery/README.md
 !/private/gallery/albums/
 !/private/gallery/albums/.gitkeep
+!/private/gallery/rhythm/
+!/private/gallery/rhythm/README.md
+!/private/making-software/
+!/private/making-software/README.md
 
 # One-line absolute path override for local gallery media root (e.g. D:\视频).
 .gallery-root.local
+
+# Scratch extraction dirs (private docs, upstream sync temp) — never commit
+.tmp-*/
+vendor/vendor-tmp/
+
+# Upstream CSAPP markdown snapshot (synced into notes/cpp/csapp-zh/content)
+vendor/csapp-zh.zip
+vendor/csapp-zh-markdown-main/
+vendor/awesome-architecture.zip
+vendor/awesome-architecture-main/
+vendor/awesome-software-architecture-main/
+
+# Toolbox layer 3: downloaded portable binaries stay local.
+/tools/bin/**

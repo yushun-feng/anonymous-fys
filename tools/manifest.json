@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "_hint": "第 2 层 scripts = 仓库内单文件脚本；第 3 层 binaries = 按需下载的绿色二进制（体积大，bin/ 不入库）。新增工具时把条目加进来，toolbox.ps1 -List 会自动显示状态。",
+  "scripts": [
+    {
+      "name": "template",
+      "path": "scripts/_template.ps1",
+      "desc": "脚本模板：复制改名后按需实现；支持 -WhatIf 预演",
+      "tags": ["示例"]
+    }
+  ],
+  "binaries": [
+    {
+      "name": "ffmpeg",
+      "version": "",
+      "url": "",
+      "sha256": "",
+      "dest": "bin/ffmpeg/ffmpeg.exe",
+      "desc": "留空 url/sha256 表示尚未登记，下载前必须补齐并校验",
+      "tags": ["媒体"]
+    }
+  ]
+}

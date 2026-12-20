@@ -1,8 +1,12 @@
 /** Preferred curriculum folder order within a topic. */
 const SERIES_RANK = {
   learncpp: 0,
-  cherno: 1,
-  'cpp-sort': 2,
+  'csapp-zh': 1,
+  cherno: 2,
+  'cpp-sort': 3,
+  'design-patterns': 4,
+  'awesome-architecture': 0,
+  'making-software': 2,
   foundation: 0,
   hellogithub: 0,
   fcl: 10,

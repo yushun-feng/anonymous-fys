@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" role="img" aria-label="X-ray tube longitudinal section schematic">
+  <defs>
+    <linearGradient id="glass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4a5a68"/>
+      <stop offset="50%" stop-color="#2a3848"/>
+      <stop offset="100%" stop-color="#4a5a68"/>
+    </linearGradient>
+    <linearGradient id="anode" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c8d0d8"/>
+      <stop offset="100%" stop-color="#8898a8"/>
+    </linearGradient>
+    <marker id="eArrow" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#ffd080"/>
+    </marker>
+    <marker id="xArrow" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#7ed4ff"/>
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#1a2433"/>
+
+  <text x="360" y="30" text-anchor="middle" fill="#eef4f8" font-size="15" font-family="system-ui,sans-serif" font-weight="600">? 1-2  X ???? ? ??????</text>
+  <text x="360" y="48" text-anchor="middle" fill="#8fa8bc" font-size="10" font-family="system-ui,sans-serif">cathode ? anode ? focal spot ? X-ray window (vacuum envelope)</text>
+
+  <!-- ? Vacuum envelope -->
+  <rect x="48" y="72" width="624" height="248" rx="28" fill="url(#glass)" stroke="#8aa0b0" stroke-width="2.5"/>
+  <text x="66" y="96" fill="#b0c0cc" font-size="10" font-family="system-ui,sans-serif">? ????</text>
+  <text x="360" y="110" text-anchor="middle" fill="#9ecae8" font-size="11" font-family="system-ui,sans-serif">? ??</text>
+
+  <!-- Cathode assembly -->
+  <rect x="78" y="130" width="72" height="132" rx="6" fill="#3a2830" stroke="#c08080" stroke-width="1.5"/>
+  <path d="M 96 158 Q 108 148 120 158 Q 108 168 96 178 Q 108 188 120 198" fill="none" stroke="#ffaa66" stroke-width="2.5"/>
+  <path d="M 96 198 Q 108 188 120 198 Q 108 208 96 218 Q 108 228 120 238" fill="none" stroke="#ffaa66" stroke-width="2.5"/>
+  <text x="114" y="268" text-anchor="middle" fill="#e8a0a0" font-size="10" font-family="system-ui,sans-serif">? ????</text>
+  <text x="78" y="288" fill="#c09090" font-size="9" font-family="system-ui,sans-serif">????? e?</text>
+
+  <!-- High voltage field -->
+  <line x1="168" y1="196" x2="318" y2="196" stroke="#9ab0c0" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="200" y="186" fill="#9ab0c0" font-size="9" font-family="system-ui,sans-serif">? ?? kVp ? ????</text>
+
+  <!-- Electron beam -->
+  <line x1="150" y1="196" x2="360" y2="148" stroke="#ffd080" stroke-width="3" marker-end="url(#eArrow)" opacity="0.95"/>
+  <text x="218" y="158" fill="#ffd080" font-size="10" font-family="system-ui,sans-serif">???</text>
+  <text x="248" y="224" fill="#c0a878" font-size="9" font-family="system-ui,sans-serif">? mA ?? ? ???</text>
+
+  <!-- Anode / target (angled face) -->
+  <path d="M 380 118 L 520 92 L 548 198 L 420 228 Z" fill="url(#anode)" stroke="#d0d8e0" stroke-width="1.8"/>
+  <ellipse cx="468" cy="145" rx="52" ry="14" fill="#a8b0b8" stroke="#e0e8f0" stroke-width="1" transform="rotate(-12 468 145)"/>
+  <text x="498" y="88" fill="#d8e4ec" font-size="10" font-family="system-ui,sans-serif">? ??? (W/Re)</text>
+  <text x="538" y="218" fill="#a8b8c8" font-size="9" font-family="system-ui,sans-serif">???? CT ??</text>
+  <path d="M 530 110 L 560 104" stroke="#e8e8f0" stroke-width="1" stroke-dasharray="2 2"/>
+
+  <!-- ? Focal spot -->
+  <circle cx="418" cy="152" r="7" fill="#fff8e0" stroke="#e8c060" stroke-width="2"/>
+  <text x="432" y="156" fill="#ffe8a0" font-size="10" font-family="system-ui,sans-serif">? ??</text>
+  <text x="432" y="170" fill="#a8b8c8" font-size="8" font-family="system-ui,sans-serif">????????</text>
+
+  <!-- Bremsstrahlung / X-rays out -->
+  <path d="M 418 160 L 418 318" stroke="#7ed4ff" stroke-width="2.5" marker-end="url(#xArrow)"/>
+  <path d="M 418 160 L 348 298" stroke="#7ed4ff" stroke-width="1.8" opacity="0.75"/>
+  <path d="M 418 160 L 488 298" stroke="#7ed4ff" stroke-width="1.8" opacity="0.75"/>
+  <text x="428" y="255" fill="#a8e8ff" font-size="10" font-family="system-ui,sans-serif">? X ?</text>
+  <text x="280" y="285" fill="#8ecae8" font-size="9" font-family="system-ui,sans-serif">??????? + ???</text>
+
+  <!-- ? Window + filtration -->
+  <rect x="356" y="300" width="124" height="18" rx="2" fill="#6a7888" stroke="#9aa8b8"/>
+  <text x="418" y="312" text-anchor="middle" fill="#e0e8f0" font-size="9" font-family="system-ui,sans-serif">? ???</text>
+  <rect x="374" y="322" width="88" height="12" rx="2" fill="#8a9aaa" stroke="#c0c8d0"/>
+  <text x="418" y="348" text-anchor="middle" fill="#b0c0d0" font-size="9" font-family="system-ui,sans-serif">? ?? (Al/Cu) ??????</text>
+
+  <!-- Collimator hint -->
+  <path d="M 330 360 L 350 338 L 370 360 L 350 382 Z" fill="none" stroke="#8898a8" stroke-width="1.2"/>
+  <path d="M 466 360 L 486 338 L 506 360 L 486 382 Z" fill="none" stroke="#8898a8" stroke-width="1.2"/>
+  <line x1="350" y1="338" x2="486" y2="338" stroke="#8898a8" stroke-width="1.5"/>
+  <text x="418" y="398" text-anchor="middle" fill="#8898a8" font-size="9" font-family="system-ui,sans-serif">???????? Fig 1-1?</text>
+
+  <!-- Section cut line -->
+  <line x1="24" y1="196" x2="48" y2="196" stroke="#e8c080" stroke-width="2"/>
+  <line x1="672" y1="196" x2="696" y2="196" stroke="#e8c080" stroke-width="2"/>
+  <text x="360" y="62" text-anchor="middle" fill="#e8c080" font-size="9" font-family="system-ui,sans-serif">???? ? ????</text>
+
+  <!-- Legend -->
+  <rect x="16" y="418" width="688" height="72" rx="6" fill="#101820" stroke="#3a5060"/>
+  <text x="32" y="440" fill="#c8d8e4" font-size="10" font-family="system-ui,sans-serif" font-weight="600">?????? ??? ??? ?kVp ?mA ??? ??? ?X? ?? ???</text>
+  <text x="32" y="458" fill="#9ab0c0" font-size="9" font-family="system-ui,sans-serif">???????? ? kVp ?? ? ????? X ?????????????/???Fig 1-1??</text>
+  <text x="32" y="476" fill="#7a9098" font-size="8" font-family="system-ui,sans-serif">??????? ct-figures-gallery ? A-1?</text>
+</svg>

@@ -72,7 +72,7 @@ export async function fetchGalleryVideo(opts) {
       '--no-mtime',
       '--restrict-filenames',
       '-f',
-      'bv*+ba/b',
+      'bv*[vcodec^=avc1]+ba[ext=m4a]/b[vcodec^=avc1]/bv*+ba/b',
       '--merge-output-format',
       'mp4',
       '-P',

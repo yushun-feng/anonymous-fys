@@ -1,0 +1,1722 @@
+[
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/01-为什么先有架构思维",
+    "path": "architecture/awesome-architecture/content/tutorial/01-为什么先有架构思维.md",
+    "title": "01 · 为什么先有架构思维",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 1,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/01-为什么先有架构思维.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/02-架构师的思考框架",
+    "path": "architecture/awesome-architecture/content/tutorial/02-架构师的思考框架.md",
+    "title": "02 · 架构师的思考框架",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 2,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/02-架构师的思考框架.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/03-读懂与画好架构图",
+    "path": "architecture/awesome-architecture/content/tutorial/03-读懂与画好架构图.md",
+    "title": "03 · 读懂与画好架构图:C4 模型",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 3,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/03-读懂与画好架构图.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/04-十大核心架构模式",
+    "path": "architecture/awesome-architecture/content/tutorial/04-十大核心架构模式.md",
+    "title": "04 · 十大核心架构模式",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 4,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/04-十大核心架构模式.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/05-数据与状态",
+    "path": "architecture/awesome-architecture/content/tutorial/05-数据与状态.md",
+    "title": "05 · 数据与状态:系统真正的难点",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 5,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/05-数据与状态.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/06-质量属性与取舍",
+    "path": "architecture/awesome-architecture/content/tutorial/06-质量属性与取舍.md",
+    "title": "06 · 质量属性与取舍",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 6,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/06-质量属性与取舍.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/07-从0到1设计一个系统",
+    "path": "architecture/awesome-architecture/content/tutorial/07-从0到1设计一个系统.md",
+    "title": "07 · 从 0 到 1 设计一个系统:实战方法论",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 7,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/07-从0到1设计一个系统.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/08-架构决策记录与演进",
+    "path": "architecture/awesome-architecture/content/tutorial/08-架构决策记录与演进.md",
+    "title": "08 · 架构决策记录与演进",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 8,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/08-架构决策记录与演进.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/09-架构品味",
+    "path": "architecture/awesome-architecture/content/tutorial/09-架构品味.md",
+    "title": "09 · 架构品味:框架之外,什么在拉开差距",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 9,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/09-架构品味.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/10-分布式系统的硬道理",
+    "path": "architecture/awesome-architecture/content/tutorial/10-分布式系统的硬道理.md",
+    "title": "10 · 分布式系统的硬道理:部分失败、时间与共识",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 10,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/10-分布式系统的硬道理.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/11-数据一致性工程",
+    "path": "architecture/awesome-architecture/content/tutorial/11-数据一致性工程.md",
+    "title": "11 · 数据一致性工程:在没有跨服务事务的世界里把数据弄对",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 11,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/11-数据一致性工程.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/12-为失败而设计",
+    "path": "architecture/awesome-architecture/content/tutorial/12-为失败而设计.md",
+    "title": "12 · 为失败而设计:韧性工程",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 12,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/12-为失败而设计.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/13-规模化的力学",
+    "path": "architecture/awesome-architecture/content/tutorial/13-规模化的力学.md",
+    "title": "13 · 规模化的力学:加机器不是免费的",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 13,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/13-规模化的力学.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/14-演进与拆分大型系统",
+    "path": "architecture/awesome-architecture/content/tutorial/14-演进与拆分大型系统.md",
+    "title": "14 · 演进与拆分大型系统:给飞行中的飞机换引擎",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 14,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/14-演进与拆分大型系统.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/15-组织即架构",
+    "path": "architecture/awesome-architecture/content/tutorial/15-组织即架构.md",
+    "title": "15 · 组织即架构:你的系统会长得像你的组织",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 15,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/15-组织即架构.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/16-安全与多租户架构",
+    "path": "architecture/awesome-architecture/content/tutorial/16-安全与多租户架构.md",
+    "title": "16 · 安全与多租户架构:把安全当结构,而非补丁",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 16,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/16-安全与多租户架构.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/17-大模型时代的架构判断",
+    "path": "architecture/awesome-architecture/content/tutorial/17-大模型时代的架构判断.md",
+    "title": "17 · 大模型时代的架构判断:vibe coding 时代,你靠什么不可替代",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 17,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/17-大模型时代的架构判断.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/18-读地图用框架拆解陌生系统",
+    "path": "architecture/awesome-architecture/content/tutorial/18-读地图用框架拆解陌生系统.md",
+    "title": "18 · 读地图:用框架拆解陌生系统",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 18,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/18-读地图用框架拆解陌生系统.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/19-完整设计演练中等复杂度系统",
+    "path": "architecture/awesome-architecture/content/tutorial/19-完整设计演练中等复杂度系统.md",
+    "title": "19 · 完整设计演练:中等复杂度系统",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 19,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/19-完整设计演练中等复杂度系统.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/20-演进剧本MVP到规模化",
+    "path": "architecture/awesome-architecture/content/tutorial/20-演进剧本MVP到规模化.md",
+    "title": "20 · 演进剧本:MVP 到规模化",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 20,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/20-演进剧本MVP到规模化.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/21-拆分与迁移实战",
+    "path": "architecture/awesome-architecture/content/tutorial/21-拆分与迁移实战.md",
+    "title": "21 · 拆分与迁移实战",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 21,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/21-拆分与迁移实战.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/22-AI原生系统设计",
+    "path": "architecture/awesome-architecture/content/tutorial/22-AI原生系统设计.md",
+    "title": "22 · AI 原生系统设计",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 22,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/22-AI原生系统设计.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/23-规格即架构约束怎么写给AI",
+    "path": "architecture/awesome-architecture/content/tutorial/23-规格即架构约束怎么写给AI.md",
+    "title": "23 · 规格即架构:约束怎么写给 AI",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 23,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/23-规格即架构约束怎么写给AI.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/24-审查清单AI产出默认缺什么",
+    "path": "architecture/awesome-architecture/content/tutorial/24-审查清单AI产出默认缺什么.md",
+    "title": "24 · 审查清单:AI 产出默认缺什么",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 24,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/24-审查清单AI产出默认缺什么.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/25-评测驱动把够好写进架构",
+    "path": "architecture/awesome-architecture/content/tutorial/25-评测驱动把够好写进架构.md",
+    "title": "25 · 评测驱动:把够好写进架构",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 25,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/25-评测驱动把够好写进架构.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/26-协作决策树何时vibe何时spec-first",
+    "path": "architecture/awesome-architecture/content/tutorial/26-协作决策树何时vibe何时spec-first.md",
+    "title": "26 · 协作决策树:何时 vibe、何时 spec-first",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 26,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/26-协作决策树何时vibe何时spec-first.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/27-编程语言与后端框架选型",
+    "path": "architecture/awesome-architecture/content/tutorial/27-编程语言与后端框架选型.md",
+    "title": "27 · 编程语言与后端框架选型",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 27,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/27-编程语言与后端框架选型.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/28-数据库与存储选型",
+    "path": "architecture/awesome-architecture/content/tutorial/28-数据库与存储选型.md",
+    "title": "28 · 数据库与存储选型",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 28,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/28-数据库与存储选型.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/29-缓存消息队列与事件系统选型",
+    "path": "architecture/awesome-architecture/content/tutorial/29-缓存消息队列与事件系统选型.md",
+    "title": "29 · 缓存、消息队列与事件系统选型",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 29,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/29-缓存消息队列与事件系统选型.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/30-API与服务通信选型",
+    "path": "architecture/awesome-architecture/content/tutorial/30-API与服务通信选型.md",
+    "title": "30 · API 与服务通信选型",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 30,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/30-API与服务通信选型.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/31-云原生与部署平台选型",
+    "path": "architecture/awesome-architecture/content/tutorial/31-云原生与部署平台选型.md",
+    "title": "31 · 云原生与部署平台选型",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 31,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/31-云原生与部署平台选型.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/32-可观测性与可靠性技术栈选型",
+    "path": "architecture/awesome-architecture/content/tutorial/32-可观测性与可靠性技术栈选型.md",
+    "title": "32 · 可观测性与可靠性技术栈选型",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 32,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/32-可观测性与可靠性技术栈选型.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/33-AI基础设施技术栈选型",
+    "path": "architecture/awesome-architecture/content/tutorial/33-AI基础设施技术栈选型.md",
+    "title": "33 · AI 基础设施技术栈选型",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 33,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/33-AI基础设施技术栈选型.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/34-技术选型决策树",
+    "path": "architecture/awesome-architecture/content/tutorial/34-技术选型决策树.md",
+    "title": "34 · 技术选型决策树",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 34,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/34-技术选型决策树.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/35-AI原生组织架构",
+    "path": "architecture/awesome-architecture/content/tutorial/35-AI原生组织架构.md",
+    "title": "35 · AI 原生组织架构:把 AI 从个人工具变成生产系统",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 35,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/35-AI原生组织架构.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/36-超级个体与超级团队",
+    "path": "architecture/awesome-architecture/content/tutorial/36-超级个体与超级团队.md",
+    "title": "36 · 超级个体与超级团队:人才密度才是第一杠杆",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 36,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/36-超级个体与超级团队.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/37-共享上下文架构",
+    "path": "architecture/awesome-architecture/content/tutorial/37-共享上下文架构.md",
+    "title": "37 · 共享上下文架构:让人和 Agent 读同一份事实",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 37,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/37-共享上下文架构.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/38-AI工作流架构",
+    "path": "architecture/awesome-architecture/content/tutorial/38-AI工作流架构.md",
+    "title": "38 · AI 工作流架构:从个人 prompt 到组织 Golden Path",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 38,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/38-AI工作流架构.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/39-责任与治理架构",
+    "path": "architecture/awesome-architecture/content/tutorial/39-责任与治理架构.md",
+    "title": "39 · 责任与治理架构:AI 可以参与,但责任不能悬空",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 39,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/39-责任与治理架构.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/40-AI原生组织演进路线",
+    "path": "architecture/awesome-architecture/content/tutorial/40-AI原生组织演进路线.md",
+    "title": "40 · AI 原生组织演进路线:从试点小队到组织操作系统",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 40,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/40-AI原生组织演进路线.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/README",
+    "path": "architecture/awesome-architecture/content/tutorial/README.md",
+    "title": "教程 · 架构思维 · 目录",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 0,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/T01-训练方案不是算法排行榜先把决策分层",
+    "path": "architecture/awesome-architecture/content/tutorial/T01-训练方案不是算法排行榜先把决策分层.md",
+    "title": "T01 · 训练方案不是算法排行榜：先把决策分层",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 501,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/T01-训练方案不是算法排行榜先把决策分层.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/术语表",
+    "path": "architecture/awesome-architecture/content/tutorial/术语表.md",
+    "title": "附录 · 架构术语表",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 999,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/术语表.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/tutorial/演进触发信号",
+    "path": "architecture/awesome-architecture/content/tutorial/演进触发信号.md",
+    "title": "附录 · 何时该升级架构:量化触发信号",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "tutorial"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 900,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/tutorial/演进触发信号.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "tutorial"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/templates/ai-agent-platform/README",
+    "path": "architecture/awesome-architecture/content/templates/ai-agent-platform/README.md",
+    "title": "AI Agent / 工作流平台 架构模板",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "templates"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 1010,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/templates/ai-agent-platform/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "templates"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/templates/ai-chat-product/README",
+    "path": "architecture/awesome-architecture/content/templates/ai-chat-product/README.md",
+    "title": "AI 对话产品 架构模板",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "templates"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 1011,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/templates/ai-chat-product/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "templates"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/templates/ai-gateway/README",
+    "path": "architecture/awesome-architecture/content/templates/ai-gateway/README.md",
+    "title": "AI 中转站 / AI 网关 架构模板",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "templates"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 1012,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/templates/ai-gateway/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "templates"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/templates/ai-native-organization/README",
+    "path": "architecture/awesome-architecture/content/templates/ai-native-organization/README.md",
+    "title": "AI 原生组织 / 流程架构专题入口",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "templates"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 1013,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/templates/ai-native-organization/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "templates"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/templates/automotive-ee/README",
+    "path": "architecture/awesome-architecture/content/templates/automotive-ee/README.md",
+    "title": "车载电子电气(E/E)架构模板",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "templates"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 1014,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/templates/automotive-ee/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "templates"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/templates/browser-extension/README",
+    "path": "architecture/awesome-architecture/content/templates/browser-extension/README.md",
+    "title": "浏览器扩展 架构模板",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "templates"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 1015,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/templates/browser-extension/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "templates"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/templates/claude-code/README",
+    "path": "architecture/awesome-architecture/content/templates/claude-code/README.md",
+    "title": "Claude Code 架构模板",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "templates"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 1016,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/templates/claude-code/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "templates"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/templates/cloud-storage/README",
+    "path": "architecture/awesome-architecture/content/templates/cloud-storage/README.md",
+    "title": "云存储 / 网盘 架构模板",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "templates"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 1017,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/templates/cloud-storage/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "templates"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/templates/codex/README",
+    "path": "architecture/awesome-architecture/content/templates/codex/README.md",
+    "title": "OpenAI Codex 架构模板",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "templates"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 1018,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/templates/codex/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "templates"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/templates/collaborative-doc/README",
+    "path": "architecture/awesome-architecture/content/templates/collaborative-doc/README.md",
+    "title": "实时协同文档 架构模板",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "templates"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 1019,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/templates/collaborative-doc/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "templates"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/templates/ecommerce-platform/README",
+    "path": "architecture/awesome-architecture/content/templates/ecommerce-platform/README.md",
+    "title": "电商平台 架构模板",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "templates"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 1020,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/templates/ecommerce-platform/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "templates"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/templates/embedded-device/README",
+    "path": "architecture/awesome-architecture/content/templates/embedded-device/README.md",
+    "title": "嵌入式设备固件 架构模板",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "templates"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 1021,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/templates/embedded-device/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "templates"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/templates/hermes/README",
+    "path": "architecture/awesome-architecture/content/templates/hermes/README.md",
+    "title": "Hermes Agent(爱马仕)架构模板",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "templates"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 1022,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/templates/hermes/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "templates"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/templates/industrial-edge/README",
+    "path": "architecture/awesome-architecture/content/templates/industrial-edge/README.md",
+    "title": "工业边缘网关 / SCADA 架构模板",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "templates"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 1023,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/templates/industrial-edge/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "templates"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/templates/inference-serving/README",
+    "path": "architecture/awesome-architecture/content/templates/inference-serving/README.md",
+    "title": "模型推理服务 架构模板",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "templates"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 1024,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/templates/inference-serving/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "templates"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/templates/iot-platform/README",
+    "path": "architecture/awesome-architecture/content/templates/iot-platform/README.md",
+    "title": "IoT 设备接入平台 架构模板",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "templates"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 1025,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/templates/iot-platform/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "templates"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/templates/mobile-app/README",
+    "path": "architecture/awesome-architecture/content/templates/mobile-app/README.md",
+    "title": "移动应用 架构模板",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "templates"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 1026,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/templates/mobile-app/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "templates"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/templates/notification-system/README",
+    "path": "architecture/awesome-architecture/content/templates/notification-system/README.md",
+    "title": "通知 / 推送系统 架构模板",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "templates"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 1027,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/templates/notification-system/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "templates"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/templates/online-ticketing/README",
+    "path": "architecture/awesome-architecture/content/templates/online-ticketing/README.md",
+    "title": "在线票务 / 抢票 架构模板",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "templates"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 1028,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/templates/online-ticketing/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "templates"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/templates/openclaw/README",
+    "path": "architecture/awesome-architecture/content/templates/openclaw/README.md",
+    "title": "OpenClaw(龙虾 🦞)架构模板",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "templates"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 1029,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/templates/openclaw/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "templates"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/templates/payment-system/README",
+    "path": "architecture/awesome-architecture/content/templates/payment-system/README.md",
+    "title": "支付系统 架构模板",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "templates"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 1030,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/templates/payment-system/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "templates"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/templates/rag-knowledge-base/README",
+    "path": "architecture/awesome-architecture/content/templates/rag-knowledge-base/README.md",
+    "title": "RAG 知识库 / 检索增强 架构模板",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "templates"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 1031,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/templates/rag-knowledge-base/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "templates"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/templates/README",
+    "path": "architecture/awesome-architecture/content/templates/README.md",
+    "title": "模板 · 系统架构地图 · 目录",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "templates"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 1000,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/templates/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "templates"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/templates/realtime-chat/README",
+    "path": "architecture/awesome-architecture/content/templates/realtime-chat/README.md",
+    "title": "实时通讯 架构模板",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "templates"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 1032,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/templates/realtime-chat/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "templates"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/templates/ride-hailing/README",
+    "path": "architecture/awesome-architecture/content/templates/ride-hailing/README.md",
+    "title": "网约车 / 出行调度 架构模板",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "templates"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 1033,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/templates/ride-hailing/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "templates"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/templates/robotics/README",
+    "path": "architecture/awesome-architecture/content/templates/robotics/README.md",
+    "title": "机器人系统 架构模板",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "templates"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 1034,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/templates/robotics/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "templates"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/templates/search-engine/README",
+    "path": "architecture/awesome-architecture/content/templates/search-engine/README.md",
+    "title": "搜索引擎 架构模板",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "templates"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 1035,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/templates/search-engine/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "templates"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/templates/social-feed/README",
+    "path": "architecture/awesome-architecture/content/templates/social-feed/README.md",
+    "title": "社交信息流 架构模板",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "templates"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 1036,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/templates/social-feed/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "templates"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/templates/standard-web-app/README",
+    "path": "architecture/awesome-architecture/content/templates/standard-web-app/README.md",
+    "title": "标准 Web 应用 架构模板",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "templates"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 1037,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/templates/standard-web-app/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "templates"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/templates/system-prompt-architecture/README",
+    "path": "architecture/awesome-architecture/content/templates/system-prompt-architecture/README.md",
+    "title": "系统提示词架构模板",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "templates"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 1038,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/templates/system-prompt-architecture/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "templates"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/templates/url-shortener/README",
+    "path": "architecture/awesome-architecture/content/templates/url-shortener/README.md",
+    "title": "短链接服务 架构模板",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "templates"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 1039,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/templates/url-shortener/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "templates"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/templates/vector-database/README",
+    "path": "architecture/awesome-architecture/content/templates/vector-database/README.md",
+    "title": "向量数据库 架构模板",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "templates"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 1040,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/templates/vector-database/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "templates"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/templates/video-streaming/README",
+    "path": "architecture/awesome-architecture/content/templates/video-streaming/README.md",
+    "title": "视频流媒体 架构模板",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "templates"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 1041,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/templates/video-streaming/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "templates"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/templates/_TEMPLATE",
+    "path": "architecture/awesome-architecture/content/templates/_TEMPLATE.md",
+    "title": "[系统名称] 架构模板",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "templates"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 1900,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/templates/_TEMPLATE.md",
+    "issue": "",
+    "body": "",
+    "listed": false,
+    "section": "templates"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/cases/codepilot-agent/README",
+    "path": "architecture/awesome-architecture/content/cases/codepilot-agent/README.md",
+    "title": "案例 06 · CodePilot:AI Agent / 编码 Agent 平台",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "cases"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 2010,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/cases/codepilot-agent/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "cases"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/cases/documind-rag/README",
+    "path": "architecture/awesome-architecture/content/cases/documind-rag/README.md",
+    "title": "案例 03 · DocuMind:给 500 人公司用的企业 RAG 知识库",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "cases"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 2011,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/cases/documind-rag/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "cases"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/cases/feedstream-content/README",
+    "path": "architecture/awesome-architecture/content/cases/feedstream-content/README.md",
+    "title": "案例 05 · FeedStream:社交 Feed 与视频内容分发系统",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "cases"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 2012,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/cases/feedstream-content/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "cases"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/cases/patchdesk-saas/README",
+    "path": "architecture/awesome-architecture/content/cases/patchdesk-saas/README.md",
+    "title": "案例 02 · PatchDesk:给 20 人团队用的轻量工单 SaaS",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "cases"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 2013,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/cases/patchdesk-saas/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "cases"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/cases/README",
+    "path": "architecture/awesome-architecture/content/cases/README.md",
+    "title": "案例 · 端到端推演 · 目录",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "cases"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 2000,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/cases/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "cases"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/cases/stararena-ticketing/README",
+    "path": "architecture/awesome-architecture/content/cases/stararena-ticketing/README.md",
+    "title": "案例 01 · StarArena:2 万座演唱会抢票系统",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "cases"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 2014,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/cases/stararena-ticketing/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "cases"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/cases/syncroom-collaboration/README",
+    "path": "architecture/awesome-architecture/content/cases/syncroom-collaboration/README.md",
+    "title": "案例 04 · SyncRoom:给远程团队用的实时协同工作台",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "cases"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 2015,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture/blob/main/cases/syncroom-collaboration/README.md",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "cases"
+  },
+  {
+    "id": "architecture/awesome-architecture/content/meta/README",
+    "path": "architecture/awesome-architecture/content/meta/README.md",
+    "title": "Awesome Architecture · 项目导读",
+    "tags": [
+      "architecture",
+      "awesome-architecture",
+      "meta"
+    ],
+    "topic": "architecture",
+    "updated": "",
+    "order": 3000,
+    "series": "awesome-architecture",
+    "source": "study8677/awesome-architecture",
+    "sourceUrl": "https://github.com/study8677/awesome-architecture",
+    "issue": "",
+    "body": "",
+    "listed": true,
+    "section": "meta"
+  }
+]

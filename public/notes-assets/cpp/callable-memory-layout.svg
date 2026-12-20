@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" width="100%" role="img" aria-label="函数指针、闭包与 std::function 三种典型内存布局">
+  <rect x="0" y="0" width="900" height="430" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+
+  <text x="24" y="36" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600">三种典型布局</text>
+  <text x="24" y="54" fill="#64748b" font-family="ui-sans-serif, system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10">同一句 f(1, 2)，状态到底存在哪</text>
+
+  <!-- ========== 行 1：函数指针 ========== -->
+  <text x="24" y="96" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12">函数指针</text>
+  <text x="24" y="112" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10">int (*)(int,int)</text>
+
+  <rect x="170" y="72" width="240" height="56" rx="8" fill="#60a5fa" opacity="0.92"/>
+  <text x="290" y="96" text-anchor="middle" fill="#0b1220" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="600">0x7ff6a1b2c3d0</text>
+  <text x="290" y="114" text-anchor="middle" fill="#0b1220" font-family="ui-sans-serif, system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10" opacity="0.8">8 字节 · 无状态</text>
+
+  <line x1="416" y1="100" x2="494" y2="100" stroke="#475569" stroke-width="2"/>
+  <path d="M500 100 l-9 -5 v10 z" fill="#475569"/>
+
+  <rect x="510" y="72" width="190" height="56" rx="8" fill="#34d399" opacity="0.14" stroke="#34d399" stroke-width="1"/>
+  <text x="605" y="96" text-anchor="middle" fill="#34d399" font-family="ui-sans-serif, system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600">add 的机器码</text>
+  <text x="605" y="114" text-anchor="middle" fill="#64748b" font-family="ui-sans-serif, system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10">代码段 .text</text>
+
+  <text x="720" y="105" fill="#64748b" font-family="ui-sans-serif, system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11">调用即跳转</text>
+
+  <!-- ========== 行 2：闭包 ========== -->
+  <text x="24" y="204" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12">lambda 闭包</text>
+  <text x="24" y="220" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10">[base](int)</text>
+
+  <rect x="170" y="180" width="170" height="56" rx="8" fill="#34d399" opacity="0.92"/>
+  <text x="255" y="204" text-anchor="middle" fill="#062a1f" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12" font-weight="600">base</text>
+  <text x="255" y="222" text-anchor="middle" fill="#062a1f" font-family="ui-sans-serif, system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10" opacity="0.8">int · 4 字节</text>
+
+  <text x="348" y="212" fill="#64748b" font-family="ui-sans-serif, system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10">或</text>
+
+  <rect x="364" y="180" width="146" height="56" rx="8" fill="none" stroke="#475569" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="435" y="204" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="12">[]</text>
+  <text x="435" y="222" text-anchor="middle" fill="#64748b" font-family="ui-sans-serif, system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10">1 字节</text>
+
+  <text x="540" y="212" fill="#64748b" font-family="ui-sans-serif, system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11">捕获即成员，可完全内联</text>
+
+  <!-- ========== 行 3：std::function ========== -->
+  <text x="24" y="308" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12">std::function</text>
+  <text x="24" y="324" fill="#64748b" font-family="ui-sans-serif, system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10">类型擦除</text>
+
+  <rect x="170" y="284" width="110" height="52" rx="8" fill="#60a5fa" opacity="0.92"/>
+  <text x="225" y="306" text-anchor="middle" fill="#0b1220" font-family="ui-sans-serif, system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600">对象指针</text>
+  <text x="225" y="322" text-anchor="middle" fill="#0b1220" font-family="ui-sans-serif, system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="9" opacity="0.8">8 字节</text>
+
+  <rect x="280" y="284" width="110" height="52" rx="8" fill="#fbbf24" opacity="0.92"/>
+  <text x="335" y="306" text-anchor="middle" fill="#2a1c02" font-family="ui-sans-serif, system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600">调用指针</text>
+  <text x="335" y="322" text-anchor="middle" fill="#2a1c02" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="9" opacity="0.85">invoker</text>
+
+  <rect x="390" y="284" width="180" height="52" rx="8" fill="#475569" opacity="0.45"/>
+  <text x="480" y="306" text-anchor="middle" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600">SBO 缓冲 16 字节</text>
+  <text x="480" y="322" text-anchor="middle" fill="#94a3b8" font-family="ui-sans-serif, system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="9">小对象就地存放</text>
+
+  <text x="600" y="306" fill="#64748b" font-family="ui-sans-serif, system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11">整体 32 字节</text>
+  <text x="600" y="324" fill="#64748b" font-family="ui-sans-serif, system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10">MSVC 为 64 字节</text>
+
+  <line x1="225" y1="336" x2="225" y2="362" stroke="#475569" stroke-width="2"/>
+  <path d="M225 368 l-5 -9 h10 z" fill="#475569"/>
+
+  <path d="M270 336 V350 H480 V362" fill="none" stroke="#475569" stroke-width="2"/>
+  <path d="M480 368 l-5 -9 h10 z" fill="#475569"/>
+
+  <rect x="170" y="368" width="180" height="46" rx="8" fill="#34d399" opacity="0.14" stroke="#34d399" stroke-width="1"/>
+  <text x="260" y="388" text-anchor="middle" fill="#34d399" font-family="ui-sans-serif, system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600">自身缓冲 · 零分配</text>
+  <text x="260" y="404" text-anchor="middle" fill="#64748b" font-family="ui-sans-serif, system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="9">小对象</text>
+
+  <rect x="390" y="368" width="180" height="46" rx="8" fill="#f472b6" opacity="0.14" stroke="#f472b6" stroke-width="1"/>
+  <text x="480" y="388" text-anchor="middle" fill="#f472b6" font-family="ui-sans-serif, system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600">堆 · 一次 new</text>
+  <text x="480" y="404" text-anchor="middle" fill="#64748b" font-family="ui-sans-serif, system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="9">大对象</text>
+
+  <text x="600" y="392" fill="#64748b" font-family="ui-sans-serif, system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="10">多一层转发，无法内联</text>
+</svg>

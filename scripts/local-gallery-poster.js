@@ -1,9 +1,9 @@
 import { existsSync, mkdirSync, renameSync, statSync, unlinkSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { spawn } from 'node:child_process';
+import { resolveFfmpeg } from './local-gallery-ffmpeg.js';
 
 const CACHE_DIR = '.gallery-cache';
-const FFMPEG = process.env.GALLERY_FFMPEG || process.env.FFMPEG || 'ffmpeg';
 
 /** @type {Map<string, Promise<string | null>>} */
 const inFlight = new Map();
@@ -123,7 +123,7 @@ function runFfmpegPoster(input, output, seekSec) {
     output,
   ];
   return new Promise((resolvePromise) => {
-    const child = spawn(FFMPEG, args, { windowsHide: true, shell: false });
+    const child = spawn(resolveFfmpeg(), args, { windowsHide: true, shell: false });
     let settled = false;
     const timer = setTimeout(() => {
       if (settled) return;

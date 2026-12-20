@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-label="CT detector stack cross section">
+  <rect width="100%" height="100%" fill="#1a2433"/>
+  <text x="240" y="30" text-anchor="middle" fill="#e8f0f6" font-size="14" font-family="Segoe UI, Arial, sans-serif">Fig 1-4 Detector channel (along ray)</text>
+  <defs>
+    <marker id="ray" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#6ecbff"/>
+    </marker>
+  </defs>
+  <line x1="64" y1="72" x2="64" y2="268" stroke="#6ecbff" stroke-width="3" marker-end="url(#ray)"/>
+  <text x="52" y="64" fill="#8ed4ff" font-size="10" font-family="Segoe UI, Arial, sans-serif">X-ray</text>
+  <g transform="translate(100,64)">
+    <rect width="320" height="40" fill="#2a3540" stroke="#8898a8" stroke-width="1.5"/>
+    <text x="160" y="26" text-anchor="middle" fill="#c8d4dc" font-size="12" font-family="Segoe UI, Arial, sans-serif">Collimator / anti-scatter</text>
+    <rect y="48" width="320" height="48" fill="#2d5040" stroke="#8898a8" stroke-width="1.5"/>
+    <text x="160" y="78" text-anchor="middle" fill="#b8f0c0" font-size="12" font-family="Segoe UI, Arial, sans-serif">Scintillator</text>
+    <rect y="104" width="320" height="40" fill="#2a3848" stroke="#8898a8" stroke-width="1.5"/>
+    <text x="160" y="130" text-anchor="middle" fill="#a8d8ff" font-size="12" font-family="Segoe UI, Arial, sans-serif">Photodiode</text>
+    <rect y="152" width="320" height="52" fill="#3a3048" stroke="#8898a8" stroke-width="1.5"/>
+    <text x="160" y="182" text-anchor="middle" fill="#d8c8e8" font-size="12" font-family="Segoe UI, Arial, sans-serif">DAS + ADC</text>
+  </g>
+  <text x="240" y="296" text-anchor="middle" fill="#8fa8bc" font-size="10" font-family="Segoe UI, Arial, sans-serif">Multi-slice CT: repeat rows along z</text>
+</svg>

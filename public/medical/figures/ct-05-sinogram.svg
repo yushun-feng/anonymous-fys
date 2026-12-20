@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" role="img" aria-label="sinogram schematic">
+  <rect width="100%" height="100%" fill="#1e2a38"/>
+  <text x="280" y="24" text-anchor="middle" fill="#d8e4ee" font-size="14" font-family="sans-serif">Fig 1-5 sinogram</text>
+  <rect x="24" y="44" width="120" height="120" fill="#243444" stroke="#5a7a94"/>
+  <circle cx="84" cy="104" r="28" fill="#3a5068"/>
+  <rect x="188" y="44" width="160" height="160" fill="#101820" stroke="#556"/>
+  <path d="M 200 80 Q 268 55 356 100 Q 268 145 200 120" fill="none" stroke="#e8b86d" stroke-width="2"/>
+</svg>

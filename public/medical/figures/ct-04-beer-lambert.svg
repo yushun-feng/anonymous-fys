@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 200" role="img" aria-label="Beer-Lambert line integral">
+  <rect width="100%" height="100%" fill="#1a2433"/>
+  <text x="280" y="28" text-anchor="middle" fill="#e8f0f6" font-size="14" font-family="Segoe UI, Arial, sans-serif">Fig 1-3 Beer-Lambert line integral</text>
+  <rect x="200" y="58" width="160" height="88" rx="2" fill="none" stroke="#8ecae8" stroke-width="2"/>
+  <text x="280" y="108" text-anchor="middle" fill="#9ecae8" font-size="13" font-family="Segoe UI, Arial, sans-serif">mu(s)</text>
+  <line x1="48" y1="102" x2="512" y2="102" stroke="#6ecbff" stroke-width="2.5"/>
+  <circle cx="48" cy="102" r="5" fill="#6ecbff"/>
+  <circle cx="512" cy="102" r="5" fill="#3a88c8"/>
+  <text x="32" y="98" fill="#8ed4ff" font-size="12" font-family="Segoe UI, Arial, sans-serif">I0</text>
+  <text x="518" y="98" fill="#8ed4ff" font-size="12" font-family="Segoe UI, sans-serif">I</text>
+  <text x="280" y="178" text-anchor="middle" fill="#e8d8a8" font-size="13" font-family="Segoe UI, Cambria, serif">p = -ln(I/I0) = integral mu(s) ds</text>
+</svg>

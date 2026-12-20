@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" width="100%" role="img" aria-label="主线程与对等线程的并发执行时间轴">
+  <rect x="0" y="0" width="900" height="360" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- 关键时点虚线 -->
+  <g stroke="#334155" stroke-width="1" stroke-dasharray="3 5">
+    <line x1="292" y1="72" x2="292" y2="212"/>
+    <line x1="746" y1="72" x2="746" y2="212"/>
+  </g>
+
+  <!-- 顶部时点标签 -->
+  <g fill="#94a3b8" font-family="ui-sans-serif, system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="12" text-anchor="middle">
+    <text x="292" y="52">pthread_create</text>
+    <text x="746" y="52">pthread_join 返回</text>
+  </g>
+
+  <!-- 时间轴 -->
+  <line x1="150" y1="64" x2="860" y2="64" stroke="#475569" stroke-width="2"/>
+  <path d="M860 64 l-8 -4 v8 z" fill="#475569"/>
+  <text x="872" y="68" fill="#64748b" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">时间</text>
+
+  <!-- 行标签 -->
+  <g font-family="ui-sans-serif, system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif" font-size="13" fill="#cbd5e1">
+    <text x="26" y="110">主线程</text>
+    <text x="26" y="126" fill="#64748b" font-size="10">main thread</text>
+
+    <text x="26" y="170">对等线程</text>
+    <text x="26" y="186" fill="#64748b" font-size="10">peer thread</text>
+  </g>
+
+  <!-- 主线程：运行 / 阻塞 交替 -->
+  <g>
+    <rect x="150" y="96" width="142" height="32" rx="7" fill="#60a5fa" opacity="0.92"/>
+    <rect x="292" y="96" width="142" height="32" rx="7" fill="#1e293b" stroke="#334155" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="363" y="117" text-anchor="middle" fill="#64748b" font-family="ui-sans-serif, system-ui, 'Microsoft YaHei', sans-serif" font-size="11">阻塞 read / sleep</text>
+
+    <rect x="434" y="96" width="114" height="32" rx="7" fill="#60a5fa" opacity="0.92"/>
+    <rect x="548" y="96" width="113" height="32" rx="7" fill="#1e293b" stroke="#334155" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="604" y="117" text-anchor="middle" fill="#64748b" font-family="ui-sans-serif, system-ui, 'Microsoft YaHei', sans-serif" font-size="11">被抢占</text>
+
+    <rect x="661" y="96" width="85" height="32" rx="7" fill="#1e293b" stroke="#334155" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="703" y="117" text-anchor="middle" fill="#64748b" font-family="ui-sans-serif, system-ui, 'Microsoft YaHei', sans-serif" font-size="11">join 等待</text>
+
+    <rect x="746" y="96" width="114" height="32" rx="7" fill="#60a5fa" opacity="0.92"/>
+  </g>
+
+  <!-- 对等线程：运行 / 阻塞 交替 -->
+  <g>
+    <rect x="292" y="156" width="142" height="32" rx="7" fill="#34d399" opacity="0.92"/>
+    <rect x="434" y="156" width="114" height="32" rx="7" fill="#1e293b" stroke="#334155" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="491" y="177" text-anchor="middle" fill="#64748b" font-family="ui-sans-serif, system-ui, 'Microsoft YaHei', sans-serif" font-size="11">阻塞</text>
+
+    <rect x="548" y="156" width="113" height="32" rx="7" fill="#34d399" opacity="0.92"/>
+    <rect x="661" y="156" width="85" height="32" rx="7" fill="#34d399" opacity="0.92"/>
+
+    <!-- 终止标记 -->
+    <line x1="746" y1="148" x2="746" y2="196" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="752" y="200" fill="#94a3b8" font-family="ui-sans-serif, system-ui, 'Microsoft YaHei', sans-serif" font-size="10">线程终止</text>
+  </g>
+
+  <!-- 分段说明 -->
+  <line x1="26" y1="222" x2="874" y2="222" stroke="#1e293b" stroke-width="1"/>
+
+  <text x="26" y="248" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, 'Microsoft YaHei', sans-serif" font-size="12">
+    同一时刻只有一条线程占用 CPU：主线程阻塞或被抢占时，控制权通过上下文切换交给对等线程。
+  </text>
+
+  <!-- 图例 -->
+  <g font-family="ui-sans-serif, system-ui, 'Microsoft YaHei', sans-serif" font-size="11" fill="#64748b">
+    <rect x="26" y="268" width="14" height="10" rx="3" fill="#60a5fa" opacity="0.92"/>
+    <text x="46" y="277">主线程运行</text>
+    <rect x="126" y="268" width="14" height="10" rx="3" fill="#34d399" opacity="0.92"/>
+    <text x="146" y="277">对等线程运行</text>
+    <rect x="246" y="268" width="14" height="10" rx="3" fill="#1e293b" stroke="#334155" stroke-dasharray="3 3"/>
+    <text x="266" y="277">阻塞 / 未调度</text>
+  </g>
+
+  <!-- 共享与私有 -->
+  <text x="26" y="312" fill="#94a3b8" font-family="ui-sans-serif, system-ui, 'Microsoft YaHei', sans-serif" font-size="12">
+    共享：代码段 · 数据段 · 堆 · 打开的文件
+  </text>
+  <text x="26" y="334" fill="#94a3b8" font-family="ui-sans-serif, system-ui, 'Microsoft YaHei', sans-serif" font-size="12">
+    每线程私有：寄存器集合 · 栈 · errno · 线程局部存储
+  </text>
+</svg>
